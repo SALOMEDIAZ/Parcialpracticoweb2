@@ -1,4 +1,4 @@
-export type TrabajadoresType ={
+export type EspaciosType ={
     id: number,
     name: "string",
     type: "string",
@@ -7,4 +7,4 @@ export type TrabajadoresType ={
     pricePerHour: number,
     available: boolean,
 }
-export type Rootstate= ReturnType<typeof store.getState>;
+

@@ -1,4 +1,4 @@
-export const Trabajadores = [
+export const Espacios = [
   {
     "id": 1,
     "name": "Agora Room",

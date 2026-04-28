@@ -1,18 +1,20 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { Trabajadores } from '../../data/data';
-import type {TrabajadoresType} from '../../type/ReservasType';
+import { Espacios } from '../../data/data';
+import type {EspaciosType} from '../../type/ReservasType';
 
 
 type AppState = {
 	status: string;
-	list: TrabajadoresType[];
+	list: EspaciosType[];
 	filter : type | available;
-};
+	available: meeting room| private office| shared desk| creative room;
+}
 
 const initialState: AppState = {
 	status: 'ready',
 	list: [],
 	filter : "",
+	available: {},
 };
 
 const appSlice = createSlice({
@@ -21,9 +23,9 @@ const appSlice = createSlice({
 	reducers: {
 		Reservar: (state, action: PayloadAction<string>) => {
 			const Updatestatus  = state.list.find(i => i.id === action.payload.id)
-			if (Updatestatus) Trabajadores.available = action.payload.available;
+			if (Updatestatus) Espacios.available = action.payload.available;
 		},
-		filtro: (state, action: PayloadAction<string>) => {
+		filtro: (state, action) => {
 			state.filter = action.payload;
 		},
 	},
