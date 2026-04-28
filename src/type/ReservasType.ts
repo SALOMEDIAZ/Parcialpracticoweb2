@@ -7,4 +7,4 @@ export type TrabajadoresType ={
     pricePerHour: number,
     available: boolean,
 }
-
+export type Rootstate= ReturnType<typeof store.getState>;

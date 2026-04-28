@@ -6,7 +6,7 @@ import type {TrabajadoresType} from '../../type/ReservasType';
 type AppState = {
 	status: string;
 	list: TrabajadoresType[];
-	filter : type | available
+	filter : type | available;
 };
 
 const initialState: AppState = {
@@ -26,11 +26,8 @@ const appSlice = createSlice({
 		filtro: (state, action: PayloadAction<string>) => {
 			state.filter = action.payload;
 		},
-		filtro: (state, action: PayloadAction<string>) => {
-			state.filter = action.payload;
-		},
 	},
 });
 
-export const { setStatus } = appSlice.actions;
+export const { Reservar,filtro } = appSlice.actions;
 export default appSlice.reducer;
